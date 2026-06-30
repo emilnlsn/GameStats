@@ -1,0 +1,39 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:GameStats.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:models="clr-namespace:GameStats.Models"
+        xmlns:controls="clr-namespace:Avalonia.Controls;assembly=Avalonia.Controls.DataGrid"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="GameStats.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="GameStats">
+
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <Grid RowDefinitions="Auto,*" HorizontalAlignment="Center">
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="5">
+            <Button Grid.Column="0" Click="FetchHandler" Content="Fetch" FontSize="20" FontWeight="Bold" Width="100" Height="50"  HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+            <ComboBox Grid.Column="1" ItemsSource="{Binding Games}" DisplayMemberBinding="{Binding Name}" SelectedItem="{Binding SelectedGame}" PlaceholderText="Select a game" Width="200" Height="30"/>
+        </Grid>
+
+        <controls:DataGrid Grid.Row="1"
+                           ItemsSource="{Binding Achievements}"
+                           AutoGenerateColumns="False"
+                           IsReadOnly="True"
+                           GridLinesVisibility="None"
+                           HeadersVisibility="Column">
+            <controls:DataGrid.Columns>
+                <controls:DataGridTextColumn Header="Name" Binding="{Binding DisplayName}" Width="2*"/>
+                <controls:DataGridTextColumn Header="Percentage" Binding="{Binding Percent}" Width="*"/>
+            </controls:DataGrid.Columns>
+        </controls:DataGrid>
+    </Grid>
+
+</Window>
